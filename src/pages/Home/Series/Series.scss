@@ -1,0 +1,98 @@
+#Series {
+  margin-top: 60px;
+
+  .Series {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    .series-top {
+      margin: 0 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      h2 {
+        font-size: 56px;
+        font-weight: 700;
+        color: #071226;
+      }
+
+      a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #1f73ea;
+        font-size: 24px;
+        font-weight: 600;
+
+        span {
+          font-size: 30px;
+        }
+      }
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        height: 50px;
+        width: 1333px;
+        overflow-y: hidden;
+        overflow-x: auto;
+      }
+
+      button {
+        min-width: 130px;
+        height: 48px;
+        border-radius: 30px;
+        border: 1px solid #df3a9b;
+        background: transparent;
+        color: #111;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .active {
+        background: #df3a9b;
+        color: white;
+        box-shadow: 0 0 20px rgba(223, 58, 155, 0.5);
+      }
+
+      .arrow {
+        min-width: 40px;
+        border: none;
+        background: transparent;
+        font-size: 42px;
+        color: #111;
+      }
+    }
+
+    .movie-list {
+      width: 100%;
+      margin-left: 35px;
+      display: flex;
+      gap: 32px;
+      padding-bottom: 20px;
+
+      .movie-card {
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      }
+    }
+  }
+}
