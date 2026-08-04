@@ -1,3 +1,4 @@
+import { Film, Clapperboard } from "lucide-react";
 import { useState } from "react";
 import "./Admin.scss";
 
@@ -11,10 +12,15 @@ export function Admin() {
     date: "",
     duration: "",
     genre: "",
+    type: "movie",
   });
 
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+
     setError("");
   }
 
@@ -29,7 +35,7 @@ export function Admin() {
       !form.duration.trim() ||
       !form.genre.trim()
     ) {
-      setError("Заполни все поля и выбери жанр");
+      setError("Заполни все поля.");
       return;
     }
 
@@ -37,7 +43,13 @@ export function Admin() {
 
     const newMovie = {
       id: Date.now(),
-      ...form,
+      image: form.image,
+      title: form.title,
+      rating: form.rating,
+      date: form.date,
+      duration: form.duration,
+      genre: form.genre,
+      type: form.type,
     };
 
     localStorage.setItem("movies", JSON.stringify([...movies, newMovie]));
@@ -49,6 +61,7 @@ export function Admin() {
       date: "",
       duration: "",
       genre: "",
+      type: "movie",
     });
 
     setError("");
@@ -60,6 +73,25 @@ export function Admin() {
         <h1>Admin Panel</h1>
 
         {error && <p className="error">{error}</p>}
+        <div className="type-selector">
+          <button
+            type="button"
+            className={form.type === "movie" ? "type-btn active" : "type-btn"}
+            onClick={() => setForm({ ...form, type: "movie" })}
+          >
+            <Film size={22} />
+            Movie
+          </button>
+
+          <button
+            type="button"
+            className={form.type === "series" ? "type-btn active" : "type-btn"}
+            onClick={() => setForm({ ...form, type: "series" })}
+          >
+            <Clapperboard size={22} />
+            Series
+          </button>
+        </div>
 
         <div className="inputs">
           <input
@@ -80,25 +112,26 @@ export function Admin() {
             name="rating"
             value={form.rating}
             onChange={handleChange}
-            placeholder="Rating: 8.8/10"
+            placeholder="Rating"
           />
 
           <input
             name="date"
             value={form.date}
             onChange={handleChange}
-            placeholder="2018"
+            placeholder="Release year"
           />
 
           <input
             name="duration"
             value={form.duration}
             onChange={handleChange}
-            placeholder="2HR 09MIN"
+            placeholder="Duration"
           />
 
           <select name="genre" value={form.genre} onChange={handleChange}>
-            <option value="">Выбери жанр</option>
+            <option value="">Choose genre</option>
+
             <option value="Фантастика">Фантастика</option>
             <option value="Боевик">Боевик</option>
             <option value="Драма">Драма</option>
@@ -112,7 +145,9 @@ export function Admin() {
           </select>
         </div>
 
-        <button type="submit">Add Movie</button>
+        <button type="submit" className="add">
+          Add {form.type === "movie" ? "Movie" : "Series"}
+        </button>
       </form>
     </section>
   );

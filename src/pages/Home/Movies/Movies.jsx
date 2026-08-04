@@ -1,26 +1,57 @@
+import { useMemo, useState } from "react";
+import { NavLink } from "react-router-dom";
 import "./Movies.scss";
 
 export function Movies() {
   const categories = [
-    { id: 1, title: "Drama", active: true },
-    { id: 2, title: "Action", active: true },
-    { id: 3, title: "Adventure", active: false },
-    { id: 4, title: "Romance", active: false },
-    { id: 5, title: "Fantasy", active: true },
-    { id: 6, title: "Comedy", active: false },
-    { id: 7, title: "Animation", active: false },
-    { id: 8, title: "Thriller", active: true },
-    { id: 9, title: "Mystery", active: false },
+    "Фантастика",
+    "Боевик",
+    "Драма",
+    "Мистика",
+    "Комедия",
+    "Триллер",
+    "Приключения",
+    "Романтика",
+    "Анимация",
+    "Детектив",
   ];
 
-  const movies = [
-    { id: 1, img: "/Movie.png", name: "Movie 1" },
-    { id: 2, img: "/Movie-1.png", name: "Movie 2" },
-    { id: 3, img: "/Movie-2.png", name: "Movie 3" },
-    { id: 4, img: "/Movie-3.png", name: "Movie 4" },
-    { id: 5, img: "/Movie-4.png", name: "Movie 5" },
-    { id: 6, img: "/Movie-5.png", name: "Movie 6" },
+  const defaultMovies = [
+    { id: 1, img: "/Movie.png", title: "Movie 1", rating: 9.8 },
+    { id: 2, img: "/Movie-1.png", title: "Movie 2", rating: 9.7 },
+    { id: 3, img: "/Movie-2.png", title: "Movie 3", rating: 9.6 },
+    { id: 4, img: "/Movie-3.png", title: "Movie 4", rating: 9.5 },
+    { id: 5, img: "/Movie-4.png", title: "Movie 5", rating: 9.4 },
+    { id: 6, img: "/Movie-5.png", title: "Movie 6", rating: 9.3 },
   ];
+
+  const [activeGenres, setActiveGenres] = useState([]);
+
+  const allItems = JSON.parse(localStorage.getItem("movies")) || [];
+
+  const movies = allItems.filter((item) => item.type === "movie");
+
+  function toggleGenre(genre) {
+    if (activeGenres.includes(genre)) {
+      setActiveGenres(activeGenres.filter((g) => g !== genre));
+    } else {
+      setActiveGenres([...activeGenres, genre]);
+    }
+  }
+
+  const filteredMovies = useMemo(() => {
+    if (movies.length === 0) return defaultMovies;
+
+    let result = [...movies];
+
+    if (activeGenres.length > 0) {
+      result = result.filter((item) => activeGenres.includes(item.genre));
+    }
+
+    return result
+      .sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating))
+      .slice(0, 6);
+  }, [movies, activeGenres]);
 
   return (
     <section id="Movies">
@@ -28,28 +59,28 @@ export function Movies() {
         <div className="movies-top">
           <h2>Movies</h2>
 
-          <a href="#">
+          <NavLink to="/movies">
             See More
             <span>→</span>
-          </a>
+          </NavLink>
         </div>
 
         <div className="categories">
-          <button className="arrow">‹</button>
-
-          {categories.map((item) => (
-            <button key={item.id} className={item.active ? "active" : ""}>
-              {item.title}
+          {categories.map((genre) => (
+            <button
+              key={genre}
+              className={activeGenres.includes(genre) ? "active" : ""}
+              onClick={() => toggleGenre(genre)}
+            >
+              {genre}
             </button>
           ))}
-
-          <button className="arrow">›</button>
         </div>
 
         <div className="movie-list">
-          {movies.map((item) => (
-            <div className="movie-card" key={item.id}>
-              <img src={item.img} alt={item.name} />
+          {filteredMovies.map((item) => (
+            <div className="card" key={item.id}>
+              <img src={item.image || item.img} alt={item.title || item.name} />
             </div>
           ))}
         </div>

@@ -1,0 +1,107 @@
+#Collection {
+  margin-top: 100px;
+  .container {
+    .Collection {
+      .title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+
+        h2 {
+          font-weight: 700;
+          font-style: Bold;
+          font-size: 48px;
+          line-height: 100%;
+          letter-spacing: 0%;
+          color: black;
+          text-align: center;
+        }
+
+        .movie-toggle {
+          width: 169px;
+          height: 48px;
+          border: 1.5px solid #2f80ed;
+          border-radius: 60px;
+          display: flex;
+          overflow: hidden;
+          background: transparent;
+
+          .tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 300;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.6s ease;
+
+            &.active {
+              background: #2f80ed;
+              color: white;
+              border-radius: 60px;
+            }
+          }
+        }
+      }
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0;
+        .collection-list {
+          display: flex;
+          justify-content: space-between;
+          gap: 30px;
+        }
+
+        .collection-card {
+          position: relative;
+          width: 260px;
+          height: 400px;
+
+          h3 {
+            position: absolute;
+            left: 20px;
+            bottom: 45%;
+            z-index: 10;
+            color: #fff;
+            font-size: 48px;
+            font-weight: 900;
+            font-style: Black;
+            margin: 0;
+          }
+
+          .poster {
+            position: absolute;
+            width: 260px;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 24px;
+            transition: all 0.8s ease;
+          }
+
+          .poster-0 {
+            z-index: 3;
+            transform: translate(0, 0);
+          }
+
+          .poster-1 {
+            z-index: 2;
+            transform: translate(18px, 18px);
+            opacity: 0.8;
+          }
+
+          .poster-2 {
+            z-index: 1;
+            transform: translate(36px, 36px);
+            opacity: 0.6;
+          }
+        }
+      }
+    }
+  }
+}

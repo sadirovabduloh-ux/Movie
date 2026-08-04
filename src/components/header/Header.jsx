@@ -6,8 +6,8 @@ import { FaBell, FaUser, FaMoon } from "react-icons/fa";
 const nav = [
   { id: 1, Link: "/", title: "Home" },
   { id: 2, Link: "/movies", title: "Movies" },
-  { id: 3, Link: "/Favorites", title: "Favorites" },
-  { id: 4, Link: "/series", title: "Series" },
+  { id: 3, Link: "/series", title: "Series" },
+  { id: 4, Link: "/Favorites", title: "Favorites" },
   { id: 5, Link: "/collection", title: "Collection" },
 ];
 

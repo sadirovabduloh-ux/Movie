@@ -3,9 +3,11 @@ import { useState } from "react";
 import "./Movies.scss";
 
 export function Movies() {
-  const [movies, setMovies] = useState(
-    () => JSON.parse(localStorage.getItem("movies")) || [],
-  );
+  const [movies, setMovies] = useState(() => {
+    const data = JSON.parse(localStorage.getItem("movies")) || [];
+
+    return data.filter((item) => item.type === "movie");
+  });
 
   const [favorites, setFavorites] = useState(
     () => JSON.parse(localStorage.getItem("favorites")) || [],

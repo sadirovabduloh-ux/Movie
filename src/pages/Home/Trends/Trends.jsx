@@ -21,6 +21,14 @@ export function Trends() {
           .slice(0, 5)
       : defaultMovies;
 
+  function openContent(item) {
+    if (item.type === "series") {
+      navigate("/series");
+    } else {
+      navigate("/movies");
+    }
+  }
+
   return (
     <section id="Trends">
       <div className="container">
@@ -31,7 +39,7 @@ export function Trends() {
               <div
                 className="card"
                 key={item.id}
-                onClick={() => navigate("/movies")}
+                onClick={() => openContent(item)}
               >
                 <img
                   src={item.image || item.img}
